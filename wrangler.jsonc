@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thomaswindowcleaning-website",
+  "main": "worker/entry.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "vars": {
+    "CANONICAL_HOST": "thomaswindow.com",
+    "ALIAS_HOSTS": "www.thomaswindow.com",
+    "CF_BEACON_TOKEN": "3dee7720a04c4a1b8c6d9a7d34ca21c1"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    {
+      "pattern": "thomaswindow.com/*",
+      "zone_name": "cdlagency.com"
+    },
+    {
+      "pattern": "www.thomaswindow.com/*",
+      "zone_name": "cdlagency.com"
+    }
+  ]
+}
