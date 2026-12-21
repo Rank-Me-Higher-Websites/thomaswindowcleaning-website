@@ -13,7 +13,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { logLead } from '@/lib/leadLogger';
 
-const WEBHOOK_URL = 'https://cdlagency.app.n8n.cloud/webhook/44b2b794-4536-4293-9233-8f8c869e321a';
+const LEADS_URL = '/api/leads';
 
 interface BookingDialogProps {
   open: boolean;
@@ -51,7 +51,7 @@ export const BookingDialog = ({ open, onOpenChange }: BookingDialogProps) => {
         form_type: 'booking',
         submittedAt: new Date().toISOString(),
       };
-      const response = await fetch(WEBHOOK_URL, {
+      const response = await fetch(LEADS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

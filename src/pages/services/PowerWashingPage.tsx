@@ -132,7 +132,7 @@ const PowerWashingPage = () => {
                 Thomas Window Cleaning offers professional <span className="font-semibold">power and pressure washing</span> in <span className="font-semibold">Chicago, IL</span>. We specialize in <span className="font-semibold">removing stains, buildup, and discoloration</span> from siding, driveways, sidewalks, decks, and more.
               </p>
               <p className="text-sm text-white/80 mb-5">
-                Serving homeowners and businesses across <span className="font-semibold">Chicago, IL</span> and the greater Chicagoland area, our experienced team restores your property's curb appeal with professional-grade equipment.
+                Serving homeowners and businesses across <span className="font-semibold">Chicago, IL</span> and the greater Chicago area, our experienced team restores your property's curb appeal with professional-grade equipment.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a href="tel:8474043398" className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">

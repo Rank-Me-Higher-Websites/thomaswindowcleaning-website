@@ -10,7 +10,7 @@ import { useBooking } from '@/contexts/BookingContext';
 import { SEOHead } from '@/components/SEOHead';
 import { logLead } from '@/lib/leadLogger';
 
-const WEBHOOK_URL = 'https://cdlagency.app.n8n.cloud/webhook/000757b6-d8cd-4f4c-8055-adb84ccc09b4';
+const LEADS_URL = '/api/leads';
 
 const ContactPage = () => {
   const { openBooking } = useBooking();
@@ -36,7 +36,7 @@ const ContactPage = () => {
       message: formData.message,
     });
     try {
-      const response = await fetch(WEBHOOK_URL, {
+      const response = await fetch(LEADS_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
