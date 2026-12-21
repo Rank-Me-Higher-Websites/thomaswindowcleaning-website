@@ -2285,7 +2285,7 @@ const BlogPostPage = () => {
                 <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
                 <p className="text-muted-foreground mb-6">
                   Contact Thomas Window Cleaning for professional {post.category.toLowerCase()} services in
-                  Chicago and the greater Chicagoland area.
+                  Chicago and the greater Chicago area.
                 </p>
                 <button onClick={openBooking} className="btn-glow">
                   Get a Free Estimate

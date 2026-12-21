@@ -11,8 +11,128 @@
 //    shell (canonical "/"), so the Worker does the same instead of the asset layer's /x.html -> /x/ redirect.
 import template from './index.js';
 
+const LEAD_SITE = 'thomaswindow';
+
+function jsonResponse(body, status) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+}
+
+function leadKindFromValue(value) {
+  const v = String(value || '').toLowerCase();
+  if (!v) return null;
+  if (v.includes('contact')) return 'contact';
+  if (v.includes('booking') || v.includes('hero') || v.includes('quote')) return 'booking';
+  return null;
+}
+
+function resolveLeadKind(url, payload) {
+  const queryKind =
+    leadKindFromValue(url.searchParams.get('formType')) ||
+    leadKindFromValue(url.searchParams.get('form_type')) ||
+    leadKindFromValue(url.searchParams.get('form')) ||
+    leadKindFromValue(url.searchParams.get('type'));
+  if (queryKind) return queryKind;
+  if (payload && typeof payload === 'object') {
+    return (
+      leadKindFromValue(payload.formType) ||
+      leadKindFromValue(payload.form_type) ||
+      leadKindFromValue(payload.kind) ||
+      leadKindFromValue(payload.type)
+    );
+  }
+  return null;
+}
+
+async function handleLeads(request, env) {
+  if (request.method !== 'POST') {
+    return jsonResponse({ status: 'error', message: 'Method not allowed' }, 405);
+  }
+  if (!env.WEBSITE_LEADS) {
+    return jsonResponse({ status: 'error', message: 'Lead service is not configured' }, 502);
+  }
+
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return jsonResponse({ status: 'error', message: 'Invalid JSON body' }, 400);
+  }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return jsonResponse({ status: 'error', message: 'Invalid lead payload' }, 400);
+  }
+
+  const url = new URL(request.url);
+  const kind = resolveLeadKind(url, payload);
+  if (!kind) {
+    return jsonResponse({ status: 'error', message: 'Unknown form type' }, 400);
+  }
+
+  const headers = new Headers();
+  headers.set('Content-Type', 'application/json');
+  const ip =
+    request.headers.get('CF-Connecting-IP') ||
+    request.headers.get('X-Forwarded-For') ||
+    request.headers.get('X-Real-IP');
+  if (ip) {
+    headers.set('CF-Connecting-IP', ip);
+    headers.set('X-Forwarded-For', ip);
+    headers.set('X-Real-IP', ip);
+  }
+  const userAgent = request.headers.get('User-Agent');
+  if (userAgent) headers.set('User-Agent', userAgent);
+  const referer = request.headers.get('Referer');
+  if (referer) headers.set('Referer', referer);
+
+  let upstream;
+  try {
+    upstream = await env.WEBSITE_LEADS.fetch(
+      `https://website-leads/v1/leads/${LEAD_SITE}/${kind}`,
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload),
+      },
+    );
+  } catch (err) {
+    console.error('website-leads fetch failed', err);
+    return jsonResponse({ status: 'error', message: 'Lead service unavailable' }, 502);
+  }
+
+  const text = await upstream.text();
+  let data = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = null;
+    }
+  }
+
+  if (data && typeof data === 'object') {
+    if (upstream.ok && data.status == null) data = { ...data, status: 'success' };
+    if (!upstream.ok && data.status == null) data = { ...data, status: 'error' };
+    return jsonResponse(data, upstream.status);
+  }
+
+  return jsonResponse(
+    {
+      status: upstream.ok ? 'success' : 'error',
+      message: text || (upstream.ok ? 'Lead accepted' : 'Lead submission failed'),
+    },
+    upstream.status,
+  );
+}
+
 export default {
   async fetch(request, env, ctx) {
+    const incoming = new URL(request.url);
+    if (incoming.pathname === '/api/leads' || incoming.pathname === '/api/leads/') {
+      return handleLeads(request, env);
+    }
+
     const u = new URL(request.url);
     const aliases = (env.ALIAS_HOSTS || '').split(',').map((h) => h.trim().toLowerCase());
     if (u.protocol === 'https:' && !aliases.includes(u.hostname.toLowerCase()) &&

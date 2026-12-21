@@ -33,7 +33,7 @@ Marketing site for a window cleaning / exterior services business with a small b
 
 - Express runs Vite in middleware mode so frontend + API share port 5000 (no proxy, single origin)
 - `tsx` (not `tsx watch`) — `tsx watch` was looping due to `.local/skills` file churn; restart manually after backend edits
-- Lead logging is fire-and-forget alongside existing n8n webhooks — never blocks UX or breaks form submission
+- Lead forms POST to `/api/leads`; `logLead` no longer sends a second request, so each submission is stored once
 - Drizzle-zod is NOT used; Zod schema is hand-written in `shared/schema.ts` to avoid drizzle-zod ↔ Zod v4 incompatibility
 - No GET endpoint for leads; the agent queries the DB directly via `executeSql` when asked
 

@@ -1,6 +1,6 @@
 // Site-specific rules for thomaswindow.com. Served today by Cloudflare Pages project "thomaswindow"
 // (no _redirects, no _headers, no Functions). The old Caddy block had no redir/header/reverse_proxy
-// rules either, so there is nothing site-specific to port. Lead forms post straight to n8n webhooks.
+// rules either, so there is nothing site-specific to port. Lead forms POST to /api/leads on this Worker.
 
 // Exact-path 301s: { '/old-path': '/new-path' }. Matching ignores a trailing slash.
 const EXACT = {

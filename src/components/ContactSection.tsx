@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { Phone, Mail, MapPin, Send, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { logLead } from '@/lib/leadLogger';
 
-const WEBHOOK_URL = 'https://cdlagency.app.n8n.cloud/webhook/000757b6-d8cd-4f4c-8055-adb84ccc09b4';
+const LEADS_URL = '/api/leads';
 
 export const ContactSection = () => {
   const ref = useRef(null);
@@ -30,7 +30,7 @@ export const ContactSection = () => {
       message: formData.message,
     });
     try {
-      const response = await fetch(WEBHOOK_URL, {
+      const response = await fetch(LEADS_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

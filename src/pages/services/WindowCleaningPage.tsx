@@ -70,7 +70,7 @@ const serviceTypes = [
 const faqData = [
   {
     question: 'What areas do you serve for window cleaning services?',
-    answer: 'We proudly offer professional window cleaning services in Wheeling, IL, and the surrounding Chicagoland area. Our service area includes both residential and commercial properties.',
+    answer: 'We proudly offer professional window cleaning services in Wheeling, IL, and the surrounding Chicago area. Our service area includes both residential and commercial properties.',
     linkText: 'Wheeling, IL',
     linkUrl: 'https://en.wikipedia.org/wiki/Wheeling,_Illinois',
     isExternal: true,
@@ -145,7 +145,7 @@ const WindowCleaningPage = () => {
                 Thomas Window Cleaning provides professional <span className="font-semibold">residential and commercial window cleaning</span> in <span className="font-semibold">Chicago, IL</span> and surrounding areas. We specialize in <span className="font-semibold">streak-free window washing</span>, interior and exterior glass cleaning, and complete frame maintenance.
               </p>
               <p className="text-sm text-white/80 mb-5">
-                Serving homeowners and businesses across <span className="font-semibold">Chicago, IL</span> and the greater Chicagoland area, our experienced team ensures crystal-clear results using professional-grade equipment.
+                Serving homeowners and businesses across <span className="font-semibold">Chicago, IL</span> and the greater Chicago area, our experienced team ensures crystal-clear results using professional-grade equipment.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a href="tel:8474043398" className="inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground px-5 py-2.5 rounded-lg font-semibold hover:bg-accent/90 transition-colors text-sm shadow-lg">
@@ -480,7 +480,7 @@ const WindowCleaningPage = () => {
               <div className="text-center bg-card rounded-xl p-5 border border-border shadow-sm">
                 <h3 className="text-base font-semibold text-foreground mb-2">Serving Chicago & Surrounding Communities</h3>
                 <p className="text-xs text-muted-foreground mb-3">
-                  We proudly provide window cleaning services throughout the <a href="https://en.wikipedia.org/wiki/Chicago_metropolitan_area" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-medium">Chicagoland area</a> including:
+                  We proudly provide window cleaning services throughout the <a href="https://en.wikipedia.org/wiki/Chicago_metropolitan_area" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-medium">Chicago metropolitan area</a> including:
                 </p>
                 <div className="flex flex-wrap justify-center gap-1.5">
                   {["Wheeling", "Arlington Heights", "Buffalo Grove", "Palatine", "Mount Prospect", "Des Plaines", "Northbrook", "Glenview", "Prospect Heights", "Schaumburg"].map((area, index) => (

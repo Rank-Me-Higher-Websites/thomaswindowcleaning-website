@@ -72,7 +72,7 @@ const OffersPage = () => {
                 Take advantage of our <span className="font-semibold">limited-time offers</span> on professional window cleaning, power washing, and gutter cleaning services in <span className="font-semibold">Chicago, IL</span>.
               </p>
               <p className="text-sm text-white/80 mb-5">
-                Family-owned and trusted by homeowners across Chicagoland for over 29 years. Don't miss these seasonal savings!
+                Family-owned and trusted by homeowners across the Chicago area for over 29 years. Don't miss these seasonal savings!
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a href="tel:8474043398" className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
@@ -93,7 +93,7 @@ const OffersPage = () => {
           <div className="container mx-auto px-4">
             <div className="text-center mb-5">
               <h2 className="text-2xl md:text-3xl font-bold">
-                Chicagoland Exterior Cleaning{' '}
+                Chicago-Area Exterior Cleaning{' '}
                 <span className="text-gradient">Offers</span>
               </h2>
               <p className="text-muted-foreground mt-2 text-sm">
@@ -156,12 +156,12 @@ const OffersPage = () => {
                 className="text-center mb-12"
               >
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                  Why Chicagoland Homeowners Choose{' '}
+                  Why Chicago-Area Homeowners Choose{' '}
                   <span className="text-gradient">Thomas Window Cleaning</span>
                 </h2>
                 <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
                   For over 29 years, we've been the trusted choice for exterior cleaning services 
-                  across Chicago, Wheeling, and the greater Chicagoland area.
+                  across Chicago, Wheeling, and the greater Chicago area.
                 </p>
               </motion.div>
 
@@ -229,7 +229,7 @@ const OffersPage = () => {
                     <div className="image-tile">
                       <img 
                         src={offersPowerWashing} 
-                        alt="Power washing services for driveways and patios in Chicagoland" 
+                        alt="Power washing services for driveways and patios in the Chicago area" 
                         className="w-full h-64 md:h-80 object-cover"
                       />
                     </div>
@@ -350,7 +350,7 @@ const OffersPage = () => {
                 <p className="text-muted-foreground mb-4">
                   Our current <strong>exterior cleaning specials</strong> make it the perfect time to invest in your 
                   home's appearance and protection. Whether you need <strong>window washing in Chicago</strong>, 
-                  <strong>power washing in Wheeling</strong>, or <strong>gutter cleaning across Chicagoland</strong>, 
+                  <strong>power washing in Wheeling</strong>, or <strong>gutter cleaning across the Chicago area</strong>, 
                   our experienced team delivers exceptional results at competitive prices.
                 </p>
                 <p className="text-muted-foreground mb-6">
@@ -385,7 +385,7 @@ const OffersPage = () => {
               className="max-w-4xl mx-auto text-center"
             >
               <h2 className="text-2xl md:text-3xl font-bold mb-6">
-                Serving Homeowners Across <span className="text-gradient">Chicagoland</span>
+                Serving Homeowners Across <span className="text-gradient">the Chicago Area</span>
               </h2>
               <p className="text-muted-foreground mb-8">
                 We proudly offer our exterior cleaning services to residential and commercial 

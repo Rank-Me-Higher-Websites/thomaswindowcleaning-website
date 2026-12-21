@@ -124,7 +124,7 @@ const GutterCleaningPage = () => {
                 Thomas Window Cleaning provides professional <span className="font-semibold">gutter cleaner service</span> in <span className="font-semibold">Chicago, IL</span>. We specialize in <span className="font-semibold">clearing debris, leaves, and buildup</span> to ensure efficient drainage and protect your home.
               </p>
               <p className="text-sm text-white/80 mb-5">
-                Serving homeowners and businesses across <span className="font-semibold">Chicago, IL</span> and the greater Chicagoland area, our experienced team prevents costly water damage with thorough gutter maintenance.
+                Serving homeowners and businesses across <span className="font-semibold">Chicago, IL</span> and the greater Chicago area, our experienced team prevents costly water damage with thorough gutter maintenance.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a href="tel:8474043398" className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
@@ -453,7 +453,7 @@ const GutterCleaningPage = () => {
               <div className="text-center">
                 <h3 className="text-base font-semibold text-foreground mb-3 inline-flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-primary" />
-                  Proudly Serving the Chicagoland Area
+                  Proudly Serving the Chicago Area
                 </h3>
                 <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
                   {["Wheeling", "Arlington Heights", "Buffalo Grove", "Palatine", "Mount Prospect", "Des Plaines", "Northbrook", "Glenview", "Prospect Heights", "Schaumburg"].map((area, index, arr) => (

@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import heroBg from '@/assets/hero-bg.jpg';
 import { useBooking } from '@/contexts/BookingContext';
 
-const WEBHOOK_URL = 'https://cdlagency.app.n8n.cloud/webhook/ae656859-0797-496e-9801-766df447fb22';
+const LEADS_URL = '/api/leads';
 
 interface HeroSectionProps {
   onGetQuote?: () => void;
@@ -26,7 +26,7 @@ export const HeroSection = ({ onGetQuote }: HeroSectionProps) => {
     setSubmitStatus('idle');
     logLead({ formType: 'hero_quote', name: formData.name, phone: formData.phone, service: formData.service });
     try {
-      const response = await fetch(WEBHOOK_URL, {
+      const response = await fetch(LEADS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, form_type: 'hero_quote' }),
@@ -229,7 +229,7 @@ export const HeroSection = ({ onGetQuote }: HeroSectionProps) => {
               </span>
               <span className="inline-flex items-center gap-1 md:gap-2 bg-white px-2 md:px-4 py-1 md:py-2.5 rounded-full text-[11px] md:text-base font-bold text-foreground shadow-lg ring-1 ring-black/5">
                 <MapPin className="w-3 h-3 md:w-5 md:h-5 text-section-blue" strokeWidth={2.5} />
-                Chicagoland Local
+                Chicago Local
               </span>
               <span className="inline-flex items-center gap-1 md:gap-2 bg-white px-2 md:px-4 py-1 md:py-2.5 rounded-full text-[11px] md:text-base font-bold text-foreground shadow-lg ring-1 ring-black/5">
                 <Shield className="w-3 h-3 md:w-5 md:h-5 text-section-blue" strokeWidth={2.5} />

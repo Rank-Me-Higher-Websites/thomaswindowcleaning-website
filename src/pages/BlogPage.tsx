@@ -282,7 +282,7 @@ const BlogPage = () => {
                 transition={{ duration: 0.5, delay: 0.15 }}
                 className="text-sm text-white/80 mb-5"
               >
-                Discover the best practices to keep your <a href="https://maps.app.goo.gl/GGN3Vf6jbHyoRMry5" target="_blank" rel="noopener noreferrer" className="text-white underline hover:text-white/80">Chicagoland</a> property looking its best year-round.
+                Discover the best practices to keep your <a href="https://maps.app.goo.gl/GGN3Vf6jbHyoRMry5" target="_blank" rel="noopener noreferrer" className="text-white underline hover:text-white/80">Chicago-area</a> property looking its best year-round.
               </motion.p>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}

@@ -10,17 +10,7 @@ export type LeadPayload = {
   metadata?: Record<string, unknown>;
 };
 
-export async function logLead(payload: LeadPayload): Promise<void> {
-  try {
-    await fetch("/api/leads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...payload,
-        sourcePage: typeof window !== "undefined" ? window.location.pathname : null,
-      }),
-    });
-  } catch (err) {
-    console.warn("Failed to log lead to backend:", err);
-  }
+export async function logLead(_payload: LeadPayload): Promise<void> {
+  // Forms now POST the live submission to /api/leads. A second fire-and-forget
+  // POST here would create a duplicate lead in the website-leads Worker.
 }

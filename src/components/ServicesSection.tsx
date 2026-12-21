@@ -47,7 +47,7 @@ export const ServicesSection = () => {
           <span className="section-label">SERVICES</span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-foreground leading-tight tracking-tight">
             Cleaning Services<br />
-            <span className="text-gradient">in Chicagoland Area</span>
+            <span className="text-gradient">in the Chicago Area</span>
           </h2>
         </motion.div>
 
