@@ -89,7 +89,7 @@ async function handleLeads(request, env) {
   let upstream;
   try {
     upstream = await env.WEBSITE_LEADS.fetch(
-      `https://website-leads/v1/leads/${LEAD_SITE}/${kind}`,
+      `https://automations/v1/leads/${LEAD_SITE}/${kind}`,
       {
         method: 'POST',
         headers,
@@ -97,7 +97,7 @@ async function handleLeads(request, env) {
       },
     );
   } catch (err) {
-    console.error('website-leads fetch failed', err);
+    console.error('automations fetch failed', err);
     return jsonResponse({ status: 'error', message: 'Lead service unavailable' }, 502);
   }
 

@@ -19,7 +19,7 @@
   "observability": {
     "enabled": true
   },
-  "services": [{ "binding": "WEBSITE_LEADS", "service": "website-leads" }],
+  "services": [{ "binding": "WEBSITE_LEADS", "service": "automations" }],
   "routes": [
     {
       "pattern": "thomaswindow.com/*",
