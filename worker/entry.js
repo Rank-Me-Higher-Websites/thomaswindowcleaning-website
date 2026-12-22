@@ -50,7 +50,7 @@ async function handleLeads(request, env) {
   if (request.method !== 'POST') {
     return jsonResponse({ status: 'error', message: 'Method not allowed' }, 405);
   }
-  if (!env.WEBSITE_LEADS) {
+  if (!env.LEADS_ORIGIN) {
     return jsonResponse({ status: 'error', message: 'Lead service is not configured' }, 502);
   }
 
@@ -77,7 +77,6 @@ async function handleLeads(request, env) {
     request.headers.get('X-Forwarded-For') ||
     request.headers.get('X-Real-IP');
   if (ip) {
-    headers.set('CF-Connecting-IP', ip);
     headers.set('X-Forwarded-For', ip);
     headers.set('X-Real-IP', ip);
   }
@@ -88,8 +87,8 @@ async function handleLeads(request, env) {
 
   let upstream;
   try {
-    upstream = await env.WEBSITE_LEADS.fetch(
-      `https://automations/v1/leads/${LEAD_SITE}/${kind}`,
+    upstream = await fetch(
+      `${env.LEADS_ORIGIN}/v1/leads/${LEAD_SITE}/${kind}`,
       {
         method: 'POST',
         headers,

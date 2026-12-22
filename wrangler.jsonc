@@ -1,12 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "thomaswindowcleaning-website",
+  // The Platform account, where the site runs. Without it another token would publish a second copy.
+  "account_id": "e8be0cb8f132e4efd6dfb9c25aaa420b",
   "main": "worker/entry.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "vars": {
     "CANONICAL_HOST": "thomaswindow.com",
     "ALIAS_HOSTS": "www.thomaswindow.com",
+    // Rank Me Higher automations Worker. It is in another Cloudflare account, so a binding cannot reach it.
+    "LEADS_ORIGIN": "https://automations.rmh-websites-ccad48.workers.dev",
     "CF_BEACON_TOKEN": "3dee7720a04c4a1b8c6d9a7d34ca21c1"
   },
   "assets": {
@@ -19,7 +23,6 @@
   "observability": {
     "enabled": true
   },
-  "services": [{ "binding": "WEBSITE_LEADS", "service": "automations" }],
   "routes": [
     {
       "pattern": "thomaswindow.com/*",
